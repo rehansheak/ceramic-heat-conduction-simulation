@@ -1,154 +1,114 @@
-# Ceramic slab heat-conduction simulation
+# Fire packets for house walls
 
-This repository contains a 1D numerical heat-conduction model written in Python. It was prepared as a computational science-fair project.
+A computer model of an ordinary American 2x4 wall in a fire, used to answer one question: **what is the cheapest change to a wall that buys the people inside more time?**
 
-The files here report **simulation results from this model**. They are not experimental measurements, and they are not evidence that a real material will perform the same way.
+This started as a science fair project about mixing wax into a ceramic slab. It has changed a lot since, and [RESEARCH_JOURNEY.md](RESEARCH_JOURNEY.md) says what changed and why. Everything here is simulation. Nothing has been built or burned.
 
-## Main finding
+## What I found
 
-**A heat-absorbing filler protects the cold side best when it reacts just *below* the temperature you are trying to stay under. Paraffin is not needed, and it burns.**
+![Cost against minutes for every design](results/design_search.png)
 
-Fire tests judge a wall by its cold face. ASTM E119 allows an average rise of 250 F (139 C), which is 164 C from a 25 C start. `filler_comparison.py` asks how long a 20 mm slab holds that limit with its hot face at 800 C and 20% of its volume replaced by a filler.
+| Wall, fire on either side | Minutes it holds | Extra material cost per ft² |
+|---|---:|---:|
+| Ordinary interior wall: 1/2 in drywall, empty inside | 29 | |
+| **Swap in 5/8 in Type X drywall** | **56** | **$0.06** |
+| Second sheet of 1/2 in drywall on each side | 60 | $0.88 |
+| 1/2 in drywall with 12 mm water-gel packets | 59 | $0.45 |
+| **Type X drywall with 6 mm water-gel packets** | **71** | **$0.43** |
 
-| Filler, 20% of volume | Time to limit | Versus plain ceramic | Burns? |
-| --- | ---: | ---: | --- |
-| None | 98.4 s | | no |
-| Air pores | 106.4 s | +8% | no |
-| Magnesium hydroxide, reacts from about 310 C | 119.2 s | +21% | no |
-| Paraffin, melts near 50 C | 133.6 s | +36% | **yes** |
-| Aluminium hydroxide, reacts from about 190 C | 134.7 s | +37% | no |
+1. **The cheapest step is not a new material.** Type X drywall is already sold in every hardware store, and it nearly doubles the time for about six cents a square foot.
+2. **After that, water gel is the cheapest thing to add.** Boiling water soaks up more heat per kilogram than any salt or mineral I tried, and water costs almost nothing. Behind 1/2 in drywall it matches a second sheet for about half the material cost.
+3. **More is not always better.** Past about 9 mm of gel behind Type X, the wood studs give out before the packets do, so extra gel buys nothing.
+4. **Wax and ceramic are both out.** Wax is fuel. A dense ceramic sheet lets heat through in 4 minutes, where drywall of the same thickness takes 15 and weighs a quarter as much.
 
-![Protection time against the temperature at which the filler absorbs heat](filler_reaction_temperature.png)
+## The design
 
-The curve gives every filler the same heat absorption per volume and changes only *where* it happens. Absorbing between 120 and 180 C more than doubles the time (228 s against 106 s with no reaction). Above the limit the benefit falls quickly, because the cold face fails before most of the slab has reacted. Gypsum wallboard, which dehydrates between about 100 and 200 C in fire conditions, sits near this best range.
+![Cross-section of the pocket wall](results/pocket_wall.png)
 
-### The result that could overturn this
+A strip of 1/2 in drywall runs along each stud, and the wall's drywall is screwed on over it. That leaves a 1/2 in pocket between the studs where thin packets hang. The screws go through the strips, so they never pierce a packet, and the strips give the studs a second layer of protection.
 
-The hydroxide figures assume the filler conducts heat as well as the ceramic does (1.5 W/mK). If its particles conduct at 10 W/mK, the aluminium hydroxide gain of +37% becomes a **loss of 6%**. Measuring that conductivity is the first experiment to run.
+## Would the water damage the house?
 
-### Other things that are left out
+This was my biggest worry, so I worked out what it takes for the answer to be no. `practical_checks.py` has the sums.
 
-- Steam moves toward the cold side and condenses there. This model ignores that, and it could shorten the times.
-- A slab with hydroxide in it cannot be fired like normal ceramic, because firing would use up the reaction. It would need a cement or geopolymer binder.
-- No cracking, no change in strength, no shrinkage.
-- With the ISO 834 fire curve in place of a fixed 800 C, paraffin (+27%) edges out aluminium hydroxide (+23%) at 20 mm. At 40 mm they are level (+30% and +29%).
+- **The pouch has to be foil laminate.** In plain plastic film the gel loses 30% of its water in about 2.5 years. In foil laminate it takes over 100.
+- **The cells have to be small, about 8 cm across.** Then one burst cell cannot push the nearest stud past 19% moisture, even if the wood soaked up every drop.
+- **Fewer than 1 cell in 200 may ever leak.** If more did, and all of it ran to the bottom plate, the wood there could get wet enough to worry about. This is the hardest requirement, and only a real product test could show it is met.
+- **Interior walls only.** Gel freezes and expands, so a cold outside wall is the wrong place.
+- **Steam needs a way out.** If it stays trapped, it heats the far side of the wall to about 97 °C by minute 30. That passes the fire test but would burn a hand.
+- For scale, a bedroom wall would hold 120 litres. A fire hose puts that much out in 13 seconds.
 
-### Sources for the values
+If a wall must have no liquid in it at all, Epsom salt or alum packets come within 2 to 4 minutes of the gel, at a higher cost.
 
-- Hydroxide heats and temperatures: [Hollingbery and Hull, review of huntite and hydromagnesite](https://clok.uclan.ac.uk/1139/1/1._The_thermal_decomposition_of_huntite_and_hydromagnesite_-_A_review.pdf), which reports 1170 to 1300 J/g from about 180 to 200 C for aluminium hydroxide, and a [table in Polymers 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7077728/table/polymers-12-00429-t002) for magnesium hydroxide.
-- Cold-face limit: [Gustaferro, ASTM STP44712S](https://store.astm.org/stp44712s.html).
-- Gypsum range: [HEFAT 2012 paper on plasterboard conductivity](https://core.ac.uk/download/80906477.pdf).
-- Heat capacities of the hydroxides and the 100 C width of each reaction are round-number assumptions.
+## Does it get people out, or firefighters in?
 
-## Earlier question: how much of the paraffin delay is melting?
+Partly, and it is worth being exact about which part. By the national standard, a city crew should be attacking the fire about 8 minutes after the call. If someone calls at minute 2, the wall faces roughly 6 minutes of full fire first. **An ordinary wall already survives that.** Fire usually gets past walls through open doors, so closing the door matters more than anything on this page.
 
-**With a realistic amount of paraffin, the mid-depth delay shrinks from +284% to about +40%, and most of it is not caused by melting.**
+Packets start to matter when help is late: a fire found at 15 minutes, a rural address, a garage, or a home that shares a wall with the neighbours.
 
-The first model below treats the whole slab as if it stored heat like paraffin while weighing as much as ceramic. `composite_model.py` replaces that with a true mixture, where only part of the volume is PCM.
+## How do I know the math is right?
 
-| PCM share of volume | Time for mid-depth to reach 100 C | Delay versus plain ceramic |
-| --- | ---: | ---: |
-| 0% (plain ceramic) | 25.7 s | |
-| 5% | 27.9 s | +2.2 s (+9%) |
-| 10% | 30.3 s | +4.6 s (+18%) |
-| 20% | 35.9 s | +10.2 s (+40%) |
-| 30% | 42.8 s | +17.1 s (+67%) |
+**The old formula, left + right − 2 × middle, is correct**, but only when the material never changes. Halving the grid spacing cuts its error by four, exactly as theory says. Drywall's conductivity halves as it heats, and the rule breaks there: in a test with a known answer of 549 °C, it gave 410 °C. The new model tracks the heat crossing each boundary instead, and gets 549 °C.
 
-![Delay split into its causes](composite_delay_causes.png)
+| Check | Known answer | This model |
+|---|---:|---:|
+| Melting front after 30 minutes (Neumann's exact solution) | 35.7 mm | 35.4 mm |
+| Thick wall heated by gas (exact solution) | 217.5 °C | 215.9 °C |
+| Heat drywall absorbs as it dries out (chemistry against the measured curve) | 609 kJ/kg | 620 kJ/kg |
+| Energy in, minus energy out and stored | 0 | under 1 part in a trillion |
 
-At 20% PCM, lower conductivity accounts for 7.8 s of the 10.2 s delay and latent heat for 2.9 s. Lower heat storage takes 0.4 s back. The spheres help mainly because they are poor conductors. An earlier version of this page concluded that any inert poor conductor would do nearly as well. That was only half right: a filler identical to paraffin except that it never melts keeps 76% of the cold-face gain, but real air pores keep only 23%, because they store almost no heat.
+![Model against furnace data and code ratings](results/validation.png)
 
-### Why these numbers can be trusted more
+The checks that matter most are the ones against real furnace tests. For drywall between 12.5 and 18 mm thick, the model lands within 1 minute of the [Eurocode 5](https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.2.2004.pdf) formula for when a stud starts to char. For thin 9.5 mm board it is 3 minutes too hopeful. Whole walls come out 6 minutes under, 4 under and 9 over what the US building code assigns. **I did not adjust anything to get these to match.**
 
-- Plain ceramic reaches 100 C at 25.67 s in the solver and 25.68 s in the exact series solution.
-- Heat in equals heat stored to within rounding error.
-- Doubling the grid changes the 20% result by less than 0.1%.
-- Automated tests cover these checks.
+## What goes into the model
 
-### What is still assumed
+- **Fire:** the ISO 834 test curve, heating the wall by radiation and hot gas. Under the much harsher hydrocarbon curve the ordinary, Type X, 12 mm gel and Type X with gel walls hold 25, 49, 42 and 63 minutes. So the gel wall with plain 1/2 in drywall loses its lead over Type X in a very hot fire, and Type X with gel stays best.
+- **Drywall:** conductivity, heat capacity and density at each temperature, as [measured and used by Abeysiriwardena and Mahendran](https://doi.org/10.1016/j.tws.2022.109792).
+- **Drywall falling off:** 21.6 minutes for 1/2 in regular (Eurocode 5) and 47.5 for 5/8 in Type X, from [a database of full-scale tests](https://www.traguiden.se/globalassets/forskning/brand---rapporter/gypsum-plasterboards-used-as-fire-protection---analysis-of-a-database.pdf).
+- **Studs:** the minutes the building code gives them. A wall's time is whichever fails first, the studs or the cavity.
+- **Packets:** heat absorbed is worked out from standard chemistry tables. Once a packet is spent, I assume it leaves an empty gap.
+- **Steam:** runs both ways, all escaping and all trapped, and keeps the worse one.
 
-- PCM is spread evenly as spheres, and conductivity follows the Maxwell-Eucken formula. That formula is least reliable at the 30% end.
-- Properties do not change with temperature, and the material never cracks, leaks or burns. Real paraffin would not survive near an 800 C face.
-- The split into causes uses Shapley averaging. A different accounting method would shift the shares somewhat.
+## What could prove this wrong
 
-## What the original code does
+- **The gel's price is my estimate.** Drywall, insulation and aluminium hydroxide prices have sources. The polymer, foil pouch, alum and Epsom prices do not. If the real ones are more than about twice my guess, a second sheet of drywall wins.
+- **Labour and making the packets are not counted.** They would cost more than the materials.
+- **The packets have to stay put** once the drywall in front falls. I have no test that shows they do.
+- **Old gel is weaker.** With 30% of its water gone, the 1/2 in gel wall drops from 59 minutes to 52.
+- **The model is one-dimensional.** It leaves out outlets, gaps, joints opening up and doors.
+- **I trust it least with mineral wool**, where it predicts longer times than I believe. That is why the stud limit is there.
 
-The script solves transient heat conduction through a 20 mm slab with the explicit finite-difference method.
+## Has this been done before?
 
-Two cases are compared:
+The main idea has. A team at China University of Mining and Technology has put water-absorbing polymer into **steel**-framed walls and fire-tested them, starting with [Liu and colleagues in 2020](https://doi.org/10.1016/j.tws.2020.107355) (not read in full) and then [at full scale](https://doi.org/10.1016/j.tws.2024.112353) (not read in full). Heat transfer through wood-stud walls has been modelled since at least [WALL2D in 1998](https://doi.org/10.1002/%28sici%291099-1018%281998070%2922:4%3C133::aid-fam642%3E3.0.co;2-l) (not read in full).
 
-1. **Control ceramic.** Homogeneous slab with constant properties.
-2. **Simplified phase-change case.** Same ceramic density and thermal conductivity, but with a temperature-dependent effective heat capacity. A smoothed latent-heat term is added near 50 C.
+What I have not found elsewhere is the pocket detail for **wood**-framed homes, the limits on cell size and leaks, and the side-by-side cost against simply buying better drywall. I did not find costs in the papers I could open, so I cannot say this is cheaper than their designs.
 
-Shared setup:
-
-- Initial temperature: 25 C
-- Face at `x = 0`: held at 800 C
-- Face at `x = L`: insulated
-- Comparison metric: time for the **center** of the slab to reach 100 C
-
-The 100 C value is a chosen threshold for comparing the two numerical cases. It is not a ceramic failure temperature.
-
-## How to run
+## Run it
 
 ```bash
 pip install -r requirements.txt
-python3 filler_comparison.py            # four fillers, fire-test limit, main finding
-python3 composite_model.py              # mixture model, what causes the delay
-python3 heat_conduction_simulation.py   # original comparison
+python verify_math.py        # every formula check, about 10 seconds
+python design_search.py      # all 105 designs, about 2 to 5 minutes
+python practical_checks.py   # leaks, steam, fire crew timing
+python make_figures.py
 pytest -q
 ```
 
-The original script prints the parameters and numerical results, then saves the figures in this folder.
+| File | What it does |
+|---|---|
+| `fire_wall.py` | the wall model |
+| `verify_math.py` | checks against exact solutions, Eurocode 5 and the building code |
+| `design_search.py` | compares designs on minutes and cost |
+| `practical_checks.py` | water loss, leaks, steam, response times |
+| `heat_conduction_simulation.py`, `composite_model.py`, `filler_comparison.py` | the earlier models, kept for [the journey](RESEARCH_JOURNEY.md) |
 
-## Original model results
+## Sources
 
-These numbers come from `heat_conduction_simulation.py`. They are an upper bound, since the whole slab is given paraffin-like heat capacity at ceramic density. Its control time (26.20 s) is also about 2% above the exact 25.68 s, because of a simpler insulated-boundary formula and a sampling point just past the center.
+- Drywall data: [Abeysiriwardena and Mahendran 2022](https://doi.org/10.1016/j.tws.2022.109792). Wood data: EN 1995-1-2, Annex B.
+- Code times: [table 721.6.2 as adopted by Massachusetts](https://regulations.justia.com/states/massachusetts/780-cmr/chapter-7/section-721/subsection-721-6), same values as IBC 722.6.2.
+- Response goals: [NFPA 1710 summary, IAFF](https://www.iaff.org/wp-content/uploads/English_Version_-_NFPA_1710_standards_DFSR_Summary_2022_new.pdf) and [Fire Engineering](https://www.fireengineering.com/firefighting/from-arrival-to-action-the-impact-of-assembly-time/). Flashover times: [UL FSRI](https://fsri.org/research/new-comparison-natural-and-synthetic-home-furnishings).
+- Prices: [drywall](https://www.homeserve.com/blog/cost-guide/drywall-installation), [aluminium hydroxide](https://www.imarcgroup.com/aluminum-hydroxide-pricing-report), [insulation](https://www.gordian.com/resources/insulation-cost-updates).
 
-| Quantity | Control ceramic | Simplified phase-change case |
-| --- | ---: | ---: |
-| Time for center to reach 100 C | 26.20 s | 100.66 s |
-| Center temperature at about 300 s | 611.31 C | 319.83 C |
-
-In this model, the simplified phase-change case reached 100 C 74.46 s later than the control case. Relative to the control time, that difference is +284.2%. That percentage describes only this model comparison.
-
-Latent-heat sweep, using the same 100 C center metric:
-
-| Latent heat | Time for center to reach 100 C | Delay versus control |
-| --- | ---: | ---: |
-| 100 kJ/kg | 84.71 s | 58.51 s |
-| 150 kJ/kg | 92.81 s | 66.61 s |
-| 200 kJ/kg | 100.66 s | 74.46 s |
-| 250 kJ/kg | 108.34 s | 82.14 s |
-| 300 kJ/kg | 115.86 s | 89.66 s |
-
-In this sweep, the delay increased as latent heat increased. The sweep does not identify an optimum material.
-
-A useful check: if latent heat is set to 0 and only the higher specific-heat values are kept, the center still reaches 100 C at 67.33 s. In this model, part of the delay comes from the higher specific heat, and part comes from the latent-heat term.
-
-## Figures
-
-- `temperature_vs_time.png`: center temperature versus time
-- `temperature_profile.png`: temperature versus position at the end of the run
-- `temperature_contour.png`: temperature field taken from the solver
-- `latent_heat_sweep.png`: delay versus latent heat
-- `bar_time_to_threshold.png`: time to the 100 C center threshold
-- `bar_final_center_temperature.png`: final center temperature
-
-## What this model does not show
-
-- No physical samples were tested in this repository.
-- No cracking, thermal-stress, or mechanical-failure calculation is included.
-- The 800 C face temperature is a fixed boundary condition. It is not a full wildfire heat-transfer model.
-- The simplified phase-change case applies the effective heat capacity through the whole slab. It does not include a PCM volume fraction, capsule geometry, or separate PCM conductivity.
-- Paraffin-like property values are used only to build the effective heat capacity. Paraffin is combustible and can decompose at temperatures far below 800 C, so this case should not be read as a practical wildfire material.
-- Material properties are treated as constant, apart from the effective heat capacity in the second case.
-- The control solver is a standard explicit finite-difference calculation. The second case is a simplified teaching model of latent-heat absorption.
-
-## Files
-
-- `filler_comparison.py`: fillers compared at the cold face, reaction-temperature sweep
-- `composite_model.py`: volume-fraction model, exact-solution check and cause split
-- `tests/`: automated checks
-- `heat_conduction_simulation.py`: original model and plotting code
-- `requirements.txt`: Python dependencies
+This is a student project. It is not a fire rating and must not be used to design a real wall.

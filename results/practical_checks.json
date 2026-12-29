@@ -1,0 +1,21 @@
+{
+  "years_to_lose_30_percent": {
+    "polyethylene, 0.1 mm": 2.464065708418891,
+    "metallised polyester": 8.213552361396303,
+    "aluminium foil laminate": 123.20328542094454
+  },
+  "biggest_cell_ml": 41.09129999999999,
+  "biggest_cell_side_mm": 82.75596655226738,
+  "share_of_cells_that_may_leak": 0.004677971311475409,
+  "wall_water_L_per_m2": 12.0,
+  "bedroom_wall_10m2_water_L": 120.0,
+  "seconds_of_a_150_gpm_hose": 12.681638044914134,
+  "steam_m3_from_10m2_wall": 200.76,
+  "freezing_expansion": 0.09,
+  "fire_crew": {
+    "flashover_min": 4.145833333333333,
+    "crew_working_after_call_min": 8.4,
+    "full_fire_if_called_at_2_min": 6.254166666666667,
+    "full_fire_if_called_at_15_min": 19.254166666666666
+  }
+}
