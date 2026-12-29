@@ -73,7 +73,7 @@ The checks that matter most are the ones against real furnace tests. For drywall
 ## What could prove this wrong
 
 - **The gel's price is my estimate.** Drywall, insulation and aluminium hydroxide prices have sources. The polymer, foil pouch, alum and Epsom prices do not. If the real ones are more than about twice my guess, a second sheet of drywall wins.
-- **Labour and making the packets are not counted.** They would cost more than the materials.
+- **Labour and making the packets are not counted.** They could easily cost more than the materials.
 - **The packets have to stay put** once the drywall in front falls. I have no test that shows they do.
 - **Old gel is weaker.** With 30% of its water gone, the 1/2 in gel wall drops from 59 minutes to 52.
 - **The model is one-dimensional.** It leaves out outlets, gaps, joints opening up and doors.
