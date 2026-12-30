@@ -61,3 +61,14 @@ def test_main_findings():
 def test_only_foil_keeps_the_water_in():
     years = pc.run()["years_to_lose_30_percent"]
     assert years["polyethylene, 0.1 mm"] < 5 < 50 < years["aluminium foil laminate"]
+
+
+def test_real_prices_favour_drywall():
+    import prices
+    for half in prices.HALF_INCH:
+        limits = prices.break_even(half)
+        assert 0.35 < limits["12 mm packet vs a second sheet of 1/2 in"] < 0.45 < prices.READY_MADE
+        p = prices.per_ft2(half)
+        hour_of_drywall = 60 / (p["two_layers_type_x"] - p["type_x"])
+        packets = (71 - 56) / (0.43 - 0.06)
+        assert hour_of_drywall > 1.3 * packets

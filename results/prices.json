@@ -1,0 +1,37 @@
+{
+ "extra cost per ft2": {
+  "1/2 in sheet at $12.98": {
+   "type_x": 0.16249999999999998,
+   "second_sheet": 0.81125,
+   "two_layers_type_x": 1.13625,
+   "strip_one_face": 0.03802734375
+  },
+  "1/2 in sheet at $14.58": {
+   "type_x": 0.0625,
+   "second_sheet": 0.91125,
+   "two_layers_type_x": 1.03625,
+   "strip_one_face": 0.04271484375
+  }
+ },
+ "raw materials per ft2 of packet": {
+  "6 mm": [
+   0.047213324928,
+   0.47921246092800013
+  ],
+  "12 mm": [
+   0.063768646656,
+   0.5292128770560002
+  ]
+ },
+ "most a finished packet may cost per ft2": {
+  "1/2 in sheet at $12.98": {
+   "12 mm packet vs a second sheet of 1/2 in": 0.36759765625,
+   "6 mm packet behind Type X vs two layers of Type X": 0.44884765625
+  },
+  "1/2 in sheet at $14.58": {
+   "12 mm packet vs a second sheet of 1/2 in": 0.41291015625,
+   "6 mm packet behind Type X vs two layers of Type X": 0.44416015624999994
+  }
+ },
+ "ready-made gel sheet per ft2": 0.7812040663456394
+}

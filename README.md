@@ -4,6 +4,8 @@ A computer model of an ordinary American 2x4 wall in a fire, used to answer one 
 
 This started as a science fair project about mixing wax into a ceramic slab. It has changed a lot since, and [RESEARCH_JOURNEY.md](RESEARCH_JOURNEY.md) says what changed and why. Everything here is simulation. Nothing has been built or burned.
 
+**The answer, after checking real prices: buy better drywall.** 5/8 in Type X costs 6 to 16 cents more per square foot of wall and nearly doubles the time. The water-gel packets work in the model, but at today's prices ordinary drywall beats them.
+
 ## What I found
 
 ![Cost against minutes for every design](results/design_search.png)
@@ -17,7 +19,7 @@ This started as a science fair project about mixing wax into a ceramic slab. It 
 | **Type X drywall with 6 mm water-gel packets** | **71** | **$0.43** |
 
 1. **The cheapest step is not a new material.** Type X drywall is already sold in every hardware store, and it nearly doubles the time for about six cents a square foot.
-2. **After that, water gel is the cheapest thing to add.** Boiling water soaks up more heat per kilogram than any salt or mineral I tried, and water costs almost nothing. Behind 1/2 in drywall it matches a second sheet for about half the material cost.
+2. **Water gel was the best filler, but probably isn't worth it.** Boiling water soaks up more heat per kilogram than any salt or mineral I tried. The $0.45 and $0.43 above use my guess for the packet price. [Real prices](#do-real-prices-change-the-answer) are less kind.
 3. **More is not always better.** Past about 9 mm of gel behind Type X, the wood studs give out before the packets do, so extra gel buys nothing.
 4. **Wax and ceramic are both out.** Wax is fuel. A dense ceramic sheet lets heat through in 4 minutes, where drywall of the same thickness takes 15 and weighs a quarter as much.
 
@@ -26,6 +28,26 @@ This started as a science fair project about mixing wax into a ceramic slab. It 
 ![Cross-section of the pocket wall](results/pocket_wall.png)
 
 A strip of 1/2 in drywall runs along each stud, and the wall's drywall is screwed on over it. That leaves a 1/2 in pocket between the studs where thin packets hang. The screws go through the strips, so they never pierce a packet, and the strips give the studs a second layer of protection.
+
+## Do real prices change the answer?
+
+Yes. I looked them up on 30 December 2026. `prices.py` has the sums, and the links are under Sources.
+
+| What | Real price | What I had assumed |
+|---|---:|---:|
+| 1/2 in drywall, 4x8 sheet | $12.98 to $14.58 | $14.08 |
+| 5/8 in Type X, 4x8 sheet | $15.58 | $15.04 |
+| Water-absorbing polymer | $1 to $3 per kg, by order size | $2.50 per kg |
+| Foil film, both sides of a packet | $0.03 to $0.43 per ft² | $0.10 per ft² |
+| **A finished packet** | **about $0.78 per ft²** | **$0.18 per ft²** |
+
+My raw material guesses were fair. The mistake was forgetting that somebody has to fill and seal the packets. The closest thing I found on sale is a gel sheet made for shipping cold food, at $285 for 300. It is plastic and not foil, so a real fire packet would probably cost more.
+
+**A finished packet has to cost less than about $0.40 per ft² to beat a second sheet of drywall.** Today's costs about twice that.
+
+There is a harder problem. Two layers of 5/8 in Type X on each side is a [tested two-hour wall](https://www.nationalgypsum.com/design-resource-center/fire-sound-assemblies/u301-2x4-w16-2hr-noinsul). It adds an hour to a single layer for about $0.97 per ft², or 6 minutes for every 10 cents. My packets add 15 minutes for about $0.37 **at the price I had hoped for**, or 4 minutes for every 10 cents. So drywall wins even then, and it has been through a furnace.
+
+**Could this be mass produced for American homes?** The packets, no, not for a good reason. Type X already is. Most inside walls in a house don't have to use it, and swapping it in is the part of this project that could help people now.
 
 ## Would the water damage the house?
 
@@ -72,7 +94,7 @@ The checks that matter most are the ones against real furnace tests. For drywall
 
 ## What could prove this wrong
 
-- **The gel's price is my estimate.** Drywall, insulation and aluminium hydroxide prices have sources. The polymer, foil pouch, alum and Epsom prices do not. If the real ones are more than about twice my guess, a second sheet of drywall wins.
+- **The factory prices are listings, not quotes.** The foil film ranges from $0.15 to $2.10 per square metre depending on the seller, and I don't know how thick the foil is. The alum and Epsom prices still have no source.
 - **Labour and making the packets are not counted.** They could easily cost more than the materials.
 - **The packets have to stay put** once the drywall in front falls. I have no test that shows they do.
 - **Old gel is weaker.** With 30% of its water gone, the 1/2 in gel wall drops from 59 minutes to 52.
@@ -91,6 +113,7 @@ What I have not found elsewhere is the pocket detail for **wood**-framed homes, 
 pip install -r requirements.txt
 python verify_math.py        # every formula check, about 10 seconds
 python design_search.py      # all 105 designs, about 2 to 5 minutes
+python prices.py             # real prices against drywall
 python practical_checks.py   # leaks, steam, fire crew timing
 python make_figures.py
 pytest -q
@@ -101,6 +124,7 @@ pytest -q
 | `fire_wall.py` | the wall model |
 | `verify_math.py` | checks against exact solutions, Eurocode 5 and the building code |
 | `design_search.py` | compares designs on minutes and cost |
+| `prices.py` | real prices, and how cheap a packet would have to be |
 | `practical_checks.py` | water loss, leaks, steam, response times |
 | `heat_conduction_simulation.py`, `composite_model.py`, `filler_comparison.py` | the earlier models, kept for [the journey](RESEARCH_JOURNEY.md) |
 
@@ -110,5 +134,6 @@ pytest -q
 - Code times: [table 721.6.2 as adopted by Massachusetts](https://regulations.justia.com/states/massachusetts/780-cmr/chapter-7/section-721/subsection-721-6), same values as IBC 722.6.2.
 - Response goals: [NFPA 1710 summary, IAFF](https://www.iaff.org/wp-content/uploads/English_Version_-_NFPA_1710_standards_DFSR_Summary_2022_new.pdf) and [Fire Engineering](https://www.fireengineering.com/firefighting/from-arrival-to-action-the-impact-of-assembly-time/). Flashover times: [UL FSRI](https://fsri.org/research/new-comparison-natural-and-synthetic-home-furnishings).
 - Prices: [drywall](https://www.homeserve.com/blog/cost-guide/drywall-installation), [aluminium hydroxide](https://www.imarcgroup.com/aluminum-hydroxide-pricing-report), [insulation](https://www.gordian.com/resources/insulation-cost-updates).
+- Prices checked on 30 December 2026: [drywall at Lowe's](https://www.lowes.com/pl/drywall/4-ft-x-8-ft/4294864808-4294591018), [polymer](https://www.alibaba.com/product-introduction/Super-Absorbent-Polymer-Powder-Moisture-Retaining_1600608023847.html), foil film [at a factory](https://qiyaomaterial.en.made-in-china.com/product/xQTrgcLoJShy/China-Aluminum-Foil-Laminated-Pet-Film-Al-PE-Foil-PE.html) and [from a shop](https://www.zxcool.com/product/pet-al-pe-laminated-film/), [gel ice sheets](https://glacierpac.com/products/gel-ice-blankets-wdm-254).
 
 This is a student project. It is not a fire rating and must not be used to design a real wall.

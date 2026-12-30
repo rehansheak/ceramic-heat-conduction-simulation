@@ -60,8 +60,14 @@ Water won on heat and on price. Everything now depends on the pouch, which is wh
 
 Swapping 1/2 in regular drywall for 5/8 in Type X buys 27 minutes for about six cents a square foot. No packet comes close to that per dollar. The honest conclusion is to do that first, and to think of packets as the step after it.
 
-## What I would do next
+## 10. Real prices, and why I stopped
 
-1. Get real quotes for foil pouches and polymer. The cost claim depends on them.
+The polymer and foil cost about what I had guessed. A finished packet doesn't. The nearest product on sale works out at about $0.78 per ft², and it has to be under about $0.40 to beat a second sheet of drywall. Two layers of Type X also buy more minutes per dollar than the packets would at the price I had hoped for, and that wall has passed a real furnace test.
+
+So the packets are a good experiment and a poor product. The useful finding is the plain one: use Type X.
+
+## If someone wants to carry on
+
+1. Get one quote for foil packets, filled and sealed, 8 cm cells, at 10,000 ft². Above $0.40 per ft² there is no reason to go further.
 2. Weigh foil packets every week in a warm, dry box to see whether they lose water.
 3. Ask a fire lab about a small-scale furnace test of one pocket, with and without packets. That is the test that could prove the idea wrong. It is not something to try at home.
