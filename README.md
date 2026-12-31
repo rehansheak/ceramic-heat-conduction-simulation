@@ -107,6 +107,16 @@ The main idea has. A team at China University of Mining and Technology has put w
 
 What I have not found elsewhere is the pocket detail for **wood**-framed homes, the limits on cell size and leaks, and the side-by-side cost against simply buying better drywall. I did not find costs in the papers I could open, so I cannot say this is cheaper than their designs.
 
+## How I worked on this
+
+This grew out of my science fair project. I set the goal, which is buying time until firefighters arrive, and asked for packets inside a real house wall. My questions steered the rest, and three of them changed the project:
+
+- **Is the heat formula right?** Not for drywall, so the model was rebuilt.
+- **Would the water damage the house?** That set the limits on pouches, cell size and leaks.
+- **What does it really cost?** At real prices, ordinary drywall beats my own packets.
+
+Claude, an AI model, was my coding partner. It wrote the code, ran the tests and suggested several of the methods, including tracking the heat that crosses each boundary and comparing designs by minutes per dollar.
+
 ## Run it
 
 ```bash
